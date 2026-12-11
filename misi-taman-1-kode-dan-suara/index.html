@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#2f9e8f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Game edukasi luas bangun datar dengan rekomendasi soal adaptif berbasis aturan">
+<title>Misi Membangun Taman</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <img id="latarLuar" src="assets/img/stage_menu_langit.webp" alt="" draggable="false">
+  <div id="taman" aria-hidden="true"></div>
+  <div id="stage">
+    <img id="backdrop" alt="" draggable="false">
+    <div id="ambient"></div>
+    <canvas id="fx"></canvas>
+    <div id="monSkor" class="mon hidden">Skor: <b>0</b></div>
+    <div id="monNama" class="hasil hidden"></div>
+    <div id="monNilai" class="hasil hidden"></div>
+    <div id="ask" class="hidden">
+      <div id="askQ"></div>
+      <form id="askForm" autocomplete="off">
+        <input id="askInput" type="text" maxlength="40" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+        <button type="submit" aria-label="Kirim">✓</button>
+      </form>
+    </div>
+    <div id="tirai">
+      <div class="daun kiri"></div>
+      <div class="daun kanan"></div>
+      <div class="lencana"></div>
+    </div>
+    <div id="splash" class="hidden"><div class="tap">Ketuk layar untuk mulai</div></div>
+    <div id="muat">
+      <img class="logo" src="assets/img/judul_judul_misi_membangun_taman.webp" alt="Misi Membangun Taman">
+      <div class="jalur"><div class="isiJalur"></div><div class="pelari"><div class="f1"></div><div class="f2"></div></div></div>
+      <div class="teks">Menyiapkan taman… 0%</div>
+    </div>
+  </div>
+</div>
+<div id="putar">Putar HP ke posisi mendatar supaya tampilan lebih besar</div>
+<script src="data.js"></script>
+<script src="identitas.js"></script>
+<script src="mulut-soal.js"></script>
+<script src="fitur.js"></script>
+<script src="maskot.js"></script>
+<script src="petunjuk.js"></script>
+<script src="hiasan.js"></script>
+<script src="game.js"></script>
+<script src="peraga.js"></script>
+<script src="tutorial.js"></script>
+<script src="sertifikat.js"></script>
+<script src="tataletak.js"></script>
+</body>
+</html>

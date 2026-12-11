@@ -1,0 +1,65 @@
+DAFTAR SUARA SOAL – Misi Membangun Taman
+
+Simpan rekaman di folder ini (assets/snd/soal/) dengan nama persis seperti di bawah, format MP3.
+Semua 20 rekaman sudah terpasang dan sesuai teks di bawah.
+Setelah rekaman baru dipasang, data gerak mulut (mulut-soal.js) perlu dihitung ulang.
+
+U1.mp3
+  Misi satu, Taman Masjid. Pengurus masjid akan menanam bunga di petak berbentuk persegi dengan sisi 5 meter. Berapa luas petak bunga itu?
+
+U2.mp3
+  Misi dua, Halaman Masjid. Pengurus masjid memasang karpet rumput di halaman berbentuk persegi panjang. Panjangnya 12 meter dan lebarnya 7 meter. Berapa luas karpet itu?
+
+U3.mp3
+  Misi tiga, Sudut Halaman Masjid. Di sudut halaman masjid ada lahan berbentuk segitiga yang akan ditanami rumput. Alasnya 14 meter dan tingginya 9 meter. Berapa luas lahan itu?
+
+U4.mp3
+  Misi empat, Parkir Jamaah. Tempat parkir mobil jamaah masjid berbentuk jajargenjang. Alasnya 10 meter dan tingginya 6 meter. Berapa luas tempat parkir itu?
+
+U5.mp3
+  Misi lima, Taman Bunga Masjid. Petak bunga di halaman masjid berbentuk trapesium. Sisi atasnya 8 meter, sisi bawahnya 12 meter, dan tingginya 5 meter. Berapa luas petak bunga itu?
+
+M1.mp3
+  persegi
+
+M2.mp3
+  Latihan mudah dua. Lantai mushala sekolah berbentuk persegi panjang akan dipasang karpet sajadah. Panjangnya 8 meter dan lebarnya 5 meter. Berapa luas karpet sajadah yang dibutuhkan?
+
+M3.mp3
+  Latihan mudah tiga. Petugas memotong rumput di lapangan samping masjid yang berbentuk persegi dengan sisi 9 meter. Berapa luas rumput yang dipotong?
+
+M4.mp3
+  Latihan mudah empat. Petugas menyapu jalan masuk dari gerbang ke masjid yang berbentuk persegi panjang. Panjangnya 10 meter dan lebarnya 3 meter. Berapa luas jalan yang disapu?
+
+M5.mp3
+  Latihan mudah lima. Tempat parkir sepeda di samping masjid sekolah berbentuk persegi panjang. Panjangnya 7 meter dan lebarnya 6 meter. Berapa luas tempat parkir itu?
+
+S1.mp3
+  segitiga
+
+S2.mp3
+  Latihan sedang dua. Tempat parkir sepeda motor di samping masjid berbentuk jajargenjang. Alasnya 12 meter dan tingginya 5 meter. Berapa luas tempat parkir itu?
+
+S3.mp3
+  Latihan sedang tiga. Petak rumput hias di tengah taman masjid berbentuk belah ketupat. Panjang diagonalnya 8 meter dan 6 meter. Berapa luas petak rumput itu?
+
+S4.mp3
+  Latihan sedang empat. Mualim Ahmad menanam jagung di lahan ujung kebun wakaf masjid yang berbentuk segitiga. Alasnya 16 meter dan tingginya 7 meter. Berapa luas lahan jagung itu?
+
+S5.mp3
+  Latihan sedang lima. Lahan di belakang masjid berbentuk jajargenjang akan ditanami rumput. Alasnya 11 meter dan tingginya 6 meter. Berapa luas lahan itu?
+
+H1.mp3
+  trapesium
+
+H2.mp3
+  Latihan sulit dua. Taman bunga di depan gerbang masjid berbentuk belah ketupat. Panjang diagonalnya 12 meter dan 9 meter. Berapa luas taman bunga itu?
+
+H3.mp3
+  Latihan sulit tiga. Taman di depan masjid sekolah berbentuk trapesium. Sisi atasnya 9 meter, sisi bawahnya 15 meter, dan tingginya 6 meter. Berapa luas taman itu?
+
+H4.mp3
+  Latihan sulit empat. Dinding depan mushala sekolah akan dicat. Bagian bawahnya persegi panjang, panjangnya 8 meter dan lebarnya 5 meter. Bagian atasnya segitiga, alasnya 8 meter dan tingginya 3 meter. Berapa luas seluruh dinding itu?
+
+H5.mp3
+  Latihan sulit lima. Kebun madrasah berbentuk huruf L. Kebun itu terdiri dari persegi dengan sisi 6 meter dan persegi panjang dengan panjang 6 meter dan lebar 4 meter. Berapa luas seluruh kebun itu?

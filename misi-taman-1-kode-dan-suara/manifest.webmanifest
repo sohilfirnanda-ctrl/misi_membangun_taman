@@ -1,0 +1,30 @@
+{
+ "name": "Misi Membangun Taman \u2013 Luas Bangun Datar",
+ "short_name": "Misi Taman",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#1d3b36",
+ "theme_color": "#2f9e8f",
+ "lang": "id",
+ "description": "Game edukasi rekomendasi soal luas bangun datar adaptif (rules-based)",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

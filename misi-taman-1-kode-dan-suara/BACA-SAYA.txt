@@ -1,0 +1,458 @@
+MISI MEMBANGUN TAMAN – versi aplikasi (HTML/JS)
+Sistem Rekomendasi Soal Luas Bangun Datar Adaptif (Rules-Based)
+=====================================================================
+
+CARA MENJALANKAN DI LAPTOP
+  Ekstrak zip, lalu klik dua kali index.html (buka dengan Chrome/Edge).
+  Tidak perlu instal apa pun dan tidak perlu internet.
+
+MENGISI NAMA PEMBUAT (menu Tentang) DAN PIN GURU
+  Buka identitas.js dengan Notepad, isi nama, NIM, dan kampus di antara
+  tanda kutip, lalu simpan.
+  PIN untuk membuka menu Rekap Nilai (Guru) ada di baris pinGuru
+  (bawaan: 1234). Ganti sesuai keinginan; kosongkan ('') bila tidak perlu PIN.
+
+ISI FOLDER
+  index.html            halaman utama
+  identitas.js          nama pembuat, NIM, kampus (tampil di menu Tentang)
+  game.js               alur permainan, soal, animasi, aturan rekomendasi
+  maskot.js             gambar maskot kelinci (bisa diubah warnanya di bagian atas file)
+  fitur.js              menu, pembaca soal, koleksi, lencana, rekap nilai
+  peraga.js             papan peraga (gambar bantu) dan kartu teks soal
+  tutorial.js           tutorial interaktif saat pertama kali bermain
+  sertifikat.js         sertifikat PNG yang bisa diunduh
+  style.css             tampilan
+  data.js               daftar gambar, suara, dan kunci jawaban (dari proyek Scratch)
+  assets/img, assets/snd  gambar (format WebP) dan suara dari proyek Scratch
+  manifest.webmanifest, sw.js, icon-*.png   agar bisa dipasang di HP & jalan offline
+
+ATURAN REKOMENDASI (game.js -> fungsi tentukanLevel)
+  Skor tes awal < 70        -> level Mudah  (soal M1–M5)
+  70 <= skor < 85           -> level Sedang (soal S1–S5)
+  skor >= 85                -> level Sulit  (soal H1–H5)
+  Tiap soal benar = 20 poin, 5 soal per tahap.
+
+MENGUBAH KUNCI JAWABAN
+  Buka data.js dengan Notepad, cari "kunci". Urutannya: U1–U5, M1–M5, S1–S5, H1–H5.
+
+FITUR TAMPILAN
+  - Layar memuat dengan kelinci berlari, lalu layar pembuka.
+  - Latar hidup: awan dan burung bergerak, matahari bersinar, bunga bergoyang,
+    kupu-kupu terbang, riak air kolam.
+  - Maskot kelinci original (maskot.js) digambar per bagian: telinga, mata, alis,
+    mulut, pipi, tangan, kaki. Kelinci bernapas, berkedip, menggerakkan telinga,
+    melambai saat menyapa, menunjuk soal dan rumus, bertepuk tangan saat benar,
+    sedih dengan telinga turun saat salah, berpose berpikir bila siswa lama
+    menjawab, dan mulutnya bergerak saat berbicara atau membacakan soal.
+  - Jawaban benar: konfeti, bintang terbang ke lingkaran penanda, skor naik +20,
+    dan bangun datar berubah menjadi bagian taman (bunga, kolam, kebun, atap, dll).
+  - Jawaban salah: kotak jawaban bergetar merah, rumus disorot sebagai petunjuk.
+  - Adegan "Taman milik [nama]": semua bangun yang dijawab benar menjadi taman.
+  - Transisi tirai daun antar layar, tombol timbul yang terasa saat ditekan.
+  - Layar hasil: lencana level berputar, nilai menghitung naik, bintang berkilau,
+    kembang api untuk nilai sempurna.
+
+MENU (tombol ☰ di pojok kanan atas)
+  - Sakelar musik, efek suara, dan "Kelinci membacakan soal".
+  - Koleksi Taman: 20 bagian taman yang sudah dibangun siswa.
+  - Lencana: 10 lencana prestasi (Ahli Segitiga, Nilai Sempurna, dll).
+  - Rekap Nilai (Guru): daftar nilai semua siswa di perangkat ini,
+    rata-rata, jumlah tiap level, dan tombol "Unduh untuk Excel (CSV)".
+    File CSV memuat jawaban tiap soal (1 = benar, 0 = salah) untuk analisis.
+  - Tentang, Layar penuh, Kembali ke awal.
+  Catatan: data nilai tersimpan di browser perangkat itu saja. Unduh CSV
+  secara berkala agar data uji coba aman.
+
+MEMASANG DI HP ANDROID
+  1. Taruh folder ini di hosting (mis. GitHub Pages / Netlify, gratis).
+  2. Buka alamatnya di Chrome HP -> menu ⋮ -> "Tambahkan ke layar utama / Instal aplikasi".
+  Game akan punya ikon sendiri, layar penuh, mendatar, dan bisa dimainkan offline.
+
+MEMBUAT FILE APK (untuk Play Store)
+  Setelah folder ini online, masukkan alamatnya ke pwabuilder.com -> pilih Android
+  -> unduh paket APK/AAB.
+
+PERUBAHAN VERSI 5
+  - Mode offline: petunjuk.js ikut disimpan (sebelumnya tombol Petunjuk
+    hilang saat dibuka tanpa internet). Versi cache naik ke misi-taman-v5.
+  - Jawaban salah: kelinci menunjukkan cara menghitungnya, misalnya
+    "Luas = ½ × 14 × 9 = 63 m²" (daftar LANGKAH di game.js).
+  - Kotak jawaban diberi satuan m².
+  - Layar Hasil: label level dipindah ke tengah kotak Level.
+  Aturan rekomendasi (70 / 85), soal, dan kunci jawaban TIDAK diubah.
+
+PERUBAHAN VERSI 6 (tampilan & animasi)
+  - Layar lebar (HP 2:1, laptop 16:9): sisi kiri-kanan diisi latar buram
+    yang menyambung, tidak lagi pita hijau gelap.
+  - Judul lebih besar, jatuh memantul saat muncul, lalu melayang pelan.
+  - Peralihan dari layar memuat ke layar pembuka lebih halus.
+  - Tombol Petunjuk pindah ke pojok kanan atas di sebelah tombol menu.
+  - Kartu isian nama lebih ringkas, tidak menutupi kelinci.
+  - Kotak jawaban: kursor berkedip saat kosong; tombol OK berdenyut
+    begitu jawaban diketik.
+  - Pujian kelinci bervariasi; 3 jawaban benar berturut-turut memunculkan
+    lencana "3× benar beruntun!" dengan konfeti.
+  Aturan rekomendasi, soal, kunci jawaban, dan penilaian tetap sama.
+
+PERUBAHAN VERSI 7
+  - Rumus hidup: rumus ditulis sebagai teks besar. Saat menjawab, angka soal
+    masuk ke rumus satu per satu lalu muncul hasilnya (hijau = benar,
+    oranye = jawaban yang benar setelah siswa keliru).
+  - Gambar bantu saat jawaban salah:
+      persegi & persegi panjang -> bangun terisi petak 1 m² baris demi baris
+                                   sambil dihitung ("5 × 5 = 25 petak = 25 m²")
+      segitiga                  -> ditunjukkan sebagai setengah persegi panjang
+  - Layar Hasil: ikon tiap bangun dengan tanda benar/salah, dan kelinci
+    menyebut bangun yang perlu dilatih lagi.
+  - Gambar dikonversi ke WebP: 6,4 MB -> 1,7 MB (lebih cepat di HP).
+  - PIN guru untuk menu Rekap Nilai (lihat identitas.js).
+  - Lemari Kelinci (menu ☰): 5 aksesori (dasi kupu-kupu, topi petani,
+    kacamata, helm arsitek, mahkota bunga) terbuka dari lencana, per siswa.
+  - Taman Besar (menu ☰): semua bagian taman yang pernah dibangun siswa
+    tampil dalam satu pemandangan; ketuk bagian taman untuk melihat namanya.
+    Siswa yang kembali disapa dengan jumlah bagian tamannya.
+  Aturan rekomendasi, soal, kunci jawaban, dan penilaian tetap sama.
+
+PERUBAHAN VERSI 8
+  - Papan peraga untuk semua bangun saat jawaban salah:
+      jajargenjang   -> segitiga dipotong lalu digeser menjadi persegi panjang
+      trapesium      -> ditambah trapesium kembar, diputar menjadi jajargenjang
+      belah ketupat  -> digambar di dalam persegi panjang diagonal 1 × diagonal 2
+      bangun gabungan-> dipisah menjadi 2 bangun, luasnya dihitung lalu dijumlah
+  - Tutorial interaktif (5 langkah, ada tombol Lewati) muncul sekali untuk
+    setiap nama siswa pada soal pertama misi utama.
+  - Rekap Nilai (Guru): grafik ketuntasan per bangun untuk seluruh data di
+    perangkat, dan saran bangun yang paling perlu diulang di kelas.
+  - Rekap Nilai (Guru): "Simpan cadangan" (file .json) dan "Pulihkan dari
+    cadangan". Pemulihan MENGGABUNGKAN data (data yang sudah ada tidak dobel
+    dan tidak tertimpa), jadi bisa dipakai memindahkan data antar-HP.
+  - Sertifikat "Arsitek Taman Cilik" (tombol di layar Hasil): nama, nilai,
+    level, bintang, bagian taman, dan kelinci beraksesori; unduh sebagai PNG.
+  - Latihan Bebas (tombol oranye di layar awal): 5 soal acak dari 8 jenis
+    bangun yang digambar otomatis, lengkap dengan rumus hidup dan papan
+    peraga. Latihan Bebas TIDAK dicatat di Rekap Nilai, jadi data penelitian
+    tetap hanya berisi tes awal dan latihan sesuai level.
+  Aturan rekomendasi, soal, kunci jawaban, dan penilaian tetap sama.
+
+PERUBAHAN VERSI 9
+  - Animasi lari kelinci dibuat ulang: sebelumnya hanya 2 pose yang berganti
+    kaku. Sekarang satu siklus lompatan 4 fase yang mengalir (menolak ->
+    melayang meregang -> kaki depan mendarat -> kaki belakang terayun),
+    telinga dan ekor ikut terayun, ada bayangan di tanah dan debu saat
+    mendarat, dan kelinci meluncur halus lalu melambat sebelum berhenti.
+    Gerakan yang sama dipakai di layar memuat.
+
+PERUBAHAN VERSI 10
+  - Teks soal di layar sekarang diambil langsung dari ucapan kelinci
+    (TEKS_SOAL di fitur.js), sehingga tulisan dan suara selalu sama.
+    Sebelumnya gambar soal dari Scratch memakai cerita/kalimat yang berbeda
+    dengan suara (angka dan kunci jawaban sudah sama sejak awal).
+    Untuk mengubah kalimat soal, cukup ubah TEKS_SOAL di fitur.js dengan
+    Notepad: tulisan di layar dan suara kelinci ikut berubah bersama.
+    Tulis "meter" untuk satuan (di layar otomatis menjadi "m") dan "kali"
+    untuk perkalian (di layar menjadi "×").
+
+PERUBAHAN VERSI 11
+  - Layar "Cara Bermain" setelah tombol Mulai dibuat ulang dan dilengkapi:
+    3 halaman (Cara Menjawab, Setelah Menjawab, Fitur Lainnya), masing-masing
+    4 langkah. Ketuk layar atau tekan Lanjut untuk halaman berikutnya,
+    Kembali untuk halaman sebelumnya. Isinya diatur di tutorial.js (HALAMAN_CB).
+  - Panel tombol "Petunjuk" (layar isi nama) ditambah bagian "Bantuan dan
+    fitur lain".
+
+PERUBAHAN VERSI 77
+  - Soal cerita dibuat kontekstual (ada tokoh dan alasan menghitung).
+  - Gambar latar bertekstur per soal (assets/img/latar_U1.webp ... latar_H5.webp),
+    misalnya genteng untuk atap dan air untuk kolam.
+  - Layar Cara Bermain dipindah ke petunjuk.js (panel di bagian bawah layar).
+    Catatan versi 11 tentang tutorial.js (HALAMAN_CB) tidak berlaku lagi.
+  - Pesan "Putar HP" saat HP dipegang tegak; iPad tegak tetap bisa dimainkan.
+  - Suara dimuat di belakang layar sehingga layar pembuka lebih cepat.
+
+PERUBAHAN VERSI 78
+  - Cerita soal diringkas (sekitar 110-160 huruf) agar huruf soal di HP tetap
+    besar dan lebih nyaman didengar. Angka dan kunci jawaban TIDAK berubah.
+    Tiga soal diperbaiki kewajarannya:
+      U5  "mengisi kolam sampai penuh" dihapus (agar tidak tertukar dengan volume)
+      S3  papan nama 8 m x 6 m diganti petak rumput hias di tengah taman
+      H4  "luas seluruh pos jaga" diganti "luas bagian depan pos jaga"
+  - Huruf soal minimal sekitar 13,5 px di layar HP (sebelumnya bisa 9 px),
+    mengecil otomatis hanya bila teks tidak muat. Angka dan satuan (mis. "9 m")
+    tidak lagi terpisah baris.
+  - Sisi kiri-kanan layar lebar kembali diisi latar buram (bukan hitam).
+  - Panel Cara Bermain: ikon lebih besar dan kata kunci ditebalkan.
+
+DI MANA MENGUBAH APA (ringkas)
+  Kalimat soal + suara kelinci ...... fitur.js  -> TEKS_SOAL
+  Kunci jawaban ..................... data.js   -> kunci (jangan diubah tanpa
+                                                  mengubah angka di TEKS_SOAL)
+  Isi layar Cara Bermain ............ petunjuk.js
+  Nama pembuat, kampus, PIN guru .... identitas.js
+
+PERUBAHAN VERSI 79
+  - Perbaikan bug: tombol "Mulai bermain!" di layar Cara Bermain yang ditekan
+    kurang dari 1 detik setelah layar itu muncul sebelumnya diabaikan, sehingga
+    permainan tidak mulai. Sekarang langsung berjalan.
+
+PERUBAHAN VERSI 80 (saran pakar Nazuarsyah: tampilan responsif)
+  Saat menjawab soal, susunan layar menyesuaikan bentuk layar perangkat:
+  - Layar lebar (HP mendatar, laptop, monitor): panggung bergeser ke kiri dan
+    papan angka besar muncul di sisi kanan. Tombol minimal 44 px
+    (HP kecil 640x360: 52x49 px; HP 844x390: 94x83 px).
+  - Layar tegak (HP dan tablet tegak): sekarang BISA dimainkan. Panggung di atas;
+    teks soal (16 px), rumus, dan papan angka besar di bawah. Layar Cara Bermain
+    tampil selebar layar. Pesan "Putar HP" dihapus.
+  - Tablet mendatar (4:3): tetap seperti sebelumnya (sudah memenuhi layar).
+  - HP boleh diputar di tengah soal; susunan langsung menyesuaikan.
+  - Papan angka besar memanggil fungsi yang sama dengan papan angka lama,
+    jadi penilaian, alur, dan aturan R1-R3 tidak berubah. Keyboard tetap bisa dipakai.
+  File baru: tataletak.js (papan angka besar dan panel bawah).
+
+=== v106 (langkah hitung saat jawaban salah dan suasana Islami) ===
+Saat jawaban salah pada soal yang memakai ½ (segitiga, belah ketupat, trapesium) atau bangun gabungan,
+setelah rumus terisi angka, Kelinci menampilkan langkah hitung satu per satu, mis. U3: Langkah 1: ½ × 14 = 7,
+Langkah 2: 7 × 9 = 63. Berlaku untuk U3, U5, S1, S3, S4, H1–H5. Soal perkalian biasa tidak berubah.
+Penilaian, alur, dan aturan A1-A3 tidak berubah.
+Ubah di: game.js (LANGKAH_RINCI, tunjukkanLangkah, dipanggil di salah()).
+Suasana Islami (menyesuaikan SD Islam Al-Azhar Cairo Banda Aceh):
+- Sebelum soal utama: "Sebelum mulai, yuk baca Bismillah dulu!"
+- Cara Bermain halaman 1: doa sebelum belajar "Rabbi zidnī ‘ilmā" (Ya Allah, tambahkanlah ilmuku).
+- Pujian benar ditambah "Barakallah, jawabanmu benar!".
+- Jawaban salah: "Tidak apa-apa, insya Allah kamu bisa!" lalu "Jawabannya .. m². Yuk lihat caranya!".
+- Layar hasil: "Alhamdulillah, misimu selesai!" untuk semua nilai.
+- Sertifikat: "Barakallahu fiik!" di bawah bintang.
+- Hiasan Islami di layar menu dan Taman Besar: bulan sabit dan bintang, untaian lentera di antara menara masjid
+  (berayun pelan), dan dua pohon kurma di samping masjid. Di layar hasil hanya bulan sabit.
+- Aksesori baru di Lemari Kelinci: Peci hitam.
+- Konteks 19 soal diganti ke lingkungan masjid, mushala, dan madrasah (U2 sudah bernuansa masjid sejak awal).
+  Angka, bentuk bangun, rumus, dan kunci jawaban TIDAK berubah (sudah dicek otomatis untuk ke-20 soal).
+  Tokoh: Ibu Ani -> Mualimah Aisyah, Pak Tani -> Mualim Ahmad (sebutan guru di sekolah).
+  Menu guru ditulis "Rekap Nilai (Mualim/Mualimah)". Judul misi di data.js (tema) ikut diganti.
+  Konteks Latihan Bebas (peraga.js, KONTEKS) juga diganti ke lingkungan masjid/madrasah.
+- Rekaman suara 20 soal baru (TTS, 44,1 kHz, 128 kbps) dipasang di assets/snd/soal/U1.mp3 ... H5.mp3 sesuai teks v106.
+- Mulut Kelinci mengikuti rekaman: hanya bergerak saat suara berbunyi dan diam saat jeda. Bagian bersuara tiap file
+  dihitung dari MP3 (ffmpeg silencedetect -35 dB, 0,15 s) dan disimpan di mulut-soal.js. Bila rekaman diganti,
+  mulut-soal.js perlu dihitung ulang. Ubah di: fitur.js (sinkronMulut), mulut-soal.js. Teks baru untuk TTS ada di assets/snd/soal/DAFTAR-TEKS.txt.
+- Sapaan awal: "Yuk bangun taman masjid sambil belajar luas bangun datar".
+- Kelinci memakai peci sebagai bawaan; siswa tetap bisa memilih aksesori lain atau "Tanpa aksesori".
+  Diuji 20 soal di 6 ukuran layar: tidak ada teks meluap atau layar bergulir.
+- Bagian yang semula netral dibuat bernuansa Islami:
+  Lencana: Bismillah, Mulai!; Mumtaz (nilai 100); Arsitek Taman Masjid; Istiqamah (bermain 3 kali); Taman Masjid Lengkap.
+  (Lencana Ahli Persegi/Segitiga/dst. tetap, karena nama bangun matematika.)
+  Aksesori: Peci hitam (bawaan), Peci putih, Sorban hijau, Kacamata santri, Helm pembangun masjid, Selendang hijau.
+  Pujian: Masya Allah / Subhanallah / Alhamdulillah / Barakallah. Penutup: "Alhamdulillah, bagus" dan
+  "Semangat! Insya Allah bisa!". Tutorial: "Bismillah, selamat mencoba!". Sertifikat: "Arsitek Taman Masjid Cilik".
+  Layar soal: pita pola bintang delapan (khatam) samar di tepi bawah.
+- Pujian beruntun kini "Masya Allah, luar biasa! 3 kali benar berturut-turut!".
+Ubah di: game.js, petunjuk.js, sertifikat.js, hiasan.js (baru), maskot.js, fitur.js, index.html, style.css.
+Cache service worker: misi-taman-v106.
+
+=== v105 (layar HP tegak yang pendek) ===
+Di HP tegak yang pendek (mis. iPhone dengan bilah Safari 390x664, Android 360x640, iPhone SE 375x548) baris tombol
+paling bawah sempat keluar layar. Kini: (1) panggung mengecil agar tersisa ±400 px untuk soal, rumus, dan papan angka;
+(2) bila tinggi layar < 800 px, papan angka memakai 4 kolom x 3 baris (1 2 3 4 / 5 6 7 8 / 9 0 Hapus OK).
+Diuji 20 soal di 12 ukuran layar: tidak ada teks meluap, tombol keluar layar, atau gulir.
+Ubah di: game.js (aturSkala), tataletak.js (empatKolom), style.css (v105). Cache service worker: misi-taman-v105.
+
+=== v104 (teks soal meluap di iPhone miring) ===
+Di layar kecil mendatar (iPhone miring), teks soal yang panjang (mis. U5) melewati bingkai kartu, karena ukuran
+panggung berubah setelah kartu dibuat. Kini teks kartu disesuaikan ulang setiap ukuran layar berubah; judul dikecilkan
+lebih dulu agar muat satu baris, baru teks soal. Diuji 20 soal di 750x320, 667x300, 1024x768, 1366x768: tidak ada yang meluap.
+Ubah di: peraga.js (pasKartu), game.js (aturSkala). Cache service worker: misi-taman-v104.
+
+=== v103 (musik terlalu keras saat kelinci membaca) ===
+iPhone/iPad mengabaikan pengaturan volume audio di browser, sehingga musik selalu keras.
+Volume musik kini diatur lewat Web Audio (GainNode): normal 0,2 dan diredam ke 0,03 selama soal dibacakan
+(sebelumnya 0,05), lalu naik lagi perlahan. Ubah di: game.js (MUSIK_NORMAL, MUSIK_REDAM, siapkanAudio,
+mainkanMusik, aturVolumeMusik). Cache service worker: misi-taman-v103.
+
+=== v102 ===
+Pemeriksaan tata letak main penuh di 6 perangkat (laptop, monitor, iPad mendatar/tegak, HP miring/tegak): tanpa error.
+Perbaikan: di HP/iPad tegak, tombol besar di bawah panggung disembunyikan saat panel (Taman Besar, menu) terbuka.
+Ubah di: tataletak.js (sinkron). Cache service worker: misi-taman-v102.
+
+=== v101 (uji di iPhone) ===
+Di koneksi HP, soal pertama sempat tampil tanpa gambar bangun dan rumus karena gambarnya belum selesai dimuat.
+1. Gambar di belakang layar kini dimuat berurutan: gambar umum dan misi utama (U1-U5) lebih dulu, baru Mudah/Sedang/Sulit.
+2. Sebelum soal tampil, aplikasi menunggu gambar bangun, latar, dan rumus soal itu selesai dimuat (paling lama 6 detik).
+Ubah di: game.js (urutanMuat, tungguGambar, muatBelakang, soalBaru). Cache service worker: misi-taman-v101.
+
+=== v100 (latar menu sesuai isi soal) ===
+Latar menu utama (stage_menu_langit.webp) disesuaikan dengan cerita 20 soal:
+  kolam (tidak ada lagi di soal) -> taman bunga trapesium (U5 Taman Tikungan, H3 taman depan sekolah)
+  petak tanah -> ladang jagung (S4)            belah ketupat merah muda -> petak rumput hias berbunga (S3, H2)
+  + lahan rumput segitiga di sudut taman (U3)  + petak bunga segitiga (S1)
+  + lapangan rumput persegi (M3)               + parkir sepeda sekolah (M5)
+  + kebun sekolah berbentuk L (H5)
+Skrip pembuat: alat/latar_menu.py (di luar folder aplikasi). Cache service worker: misi-taman-v100.
+
+=== v99 ===
+Rekaman M3.mp3 dipasang: kini 20 rekaman suara soal lengkap (U1-U5, M1-M5, S1-S5, H1-H5).
+Cache service worker: misi-taman-v99.
+
+=== v98 ===
+Rekaman suara soal dipasang di assets/snd/soal/: U1-U5, M1, M2, M4, M5, S1-S5, H1-H5 (19 file).
+M3.mp3 belum dipasang karena file "mudah3" sama persis dengan "mudah2"; sementara M3 memakai suara browser.
+Cache service worker: misi-taman-v98.
+
+=== v97 (rekaman suara soal) ===
+Kelinci kini memutar rekaman suara soal bila ada: assets/snd/soal/<kode>.mp3 (U1.mp3 ... H5.mp3).
+Bila file tidak ada atau gagal, otomatis kembali ke suara bawaan browser. Daftar nama file dan teksnya ada di
+assets/snd/soal/DAFTAR-TEKS.txt. Rekaman disimpan ke cache saat pertama diputar (bisa offline).
+Ubah di: fitur.js (putarSoal), sw.js (fetch). Cache service worker: misi-taman-v97.
+
+=== v96 (suara kelinci di iPhone/iPad) ===
+Safari di iPhone/iPad hanya mengizinkan suara browser setelah diputar di dalam sentuhan.
+1. Sentuhan pertama (mis. "Ketuk layar untuk mulai") memutar ucapan kosong tanpa bunyi untuk membuka kunci suara.
+2. Tombol speaker memakai event click dan langsung berbicara (tanpa jeda) agar dihitung sebagai sentuhan.
+Ubah di: fitur.js (bukaKunciSuara, bacakan, tombolSpeaker). Cache service worker: misi-taman-v96.
+
+=== v95 (suara kelinci di hosting) ===
+Suara kelinci memakai fitur suara bawaan browser (Web Speech API), bukan file rekaman.
+1. Pemutaran dibuat lebih tahan: ucapan disimpan, diberi jeda singkat setelah cancel(), resume() dipanggil,
+   dan dicoba sekali lagi bila tidak mulai dalam 1,5 detik (mengatasi Chrome yang kadang diam).
+2. Menu > pengaturan "Kelinci membacakan soal" kini menampilkan nama suara yang dipakai, atau alasan bila tidak ada
+   suara Bahasa Indonesia / suara gagal diputar. Ubah di: fitur.js (bacakan, keteranganSuara).
+Cache service worker: misi-taman-v95.
+
+=== v94 (4 kekurangan kecil dirapikan) ===
+1. HP tegak, layar menu & Hasil: tombol besar di bawah panggung (Mulai, Latihan Bebas, Lanjut, Ulangi, Sertifikat),
+   tinggi 50-58 px. Tombol kecil di panggung disembunyikan selama tombol besar tampil. Ubah di: tataletak.js (#tombolBawah).
+2. HP tegak, layar menu & Hasil: panggung dinaikkan ke sepertiga atas sehingga layar tidak terasa kosong (game.js, mode 'tegakBiasa').
+3. iPad: tulisan "Salah ketik? Tekan Hapus" tidak lagi menempel di bar rumus (style.css #tipHapus).
+4. Tekstur aspal (U4, S2, S5) dan jalan di latar menu dibuat bergaya datar seperti gambar asli (tanpa bintik).
+   Skrip pembuatnya ada di luar folder aplikasi (alat/tekstur_aspal.py, alat/latar_menu.py).
+Diuji main penuh di 1366x768 dan 844x390, serta HP tegak memakai tombol besar: tidak ada error.
+Cache service worker: misi-taman-v94.
+
+=== v93 (pemeriksaan tata letak menyeluruh) ===
+Diuji main penuh (awal -> soal utama -> hasil -> latihan -> hasil latihan -> Taman Besar) di 1366x768, 1024x768,
+844x390, dan 390x844: tidak ada error. Yang dirapikan:
+1. HP tegak, layar menu: jalan raya tidak lagi memenuhi setengah layar bawah (hanya pita jalan setebal di panggung).
+2. Layar Hasil: gelembung ucapan kelinci digeser turun agar tidak menutupi tulisan "Bintangmu" (game.js geserBubbleY).
+Cache service worker: misi-taman-v93.
+
+=== v92 (saran 6 pakar dari lembar penilaian) ===
+1. Pakar PGSD (Afrian Sulthonanto): "Tambahkan petunjuk Hapus pada tampilan aplikasi".
+   Tulisan "Salah ketik? Tekan Hapus" kini selalu tampil di papan angka: di dalam kartu "Ketik Jawabanmu"
+   (laptop/HP), di bawah papan angka (HP tegak), dan di atas papan angka panggung (iPad/layar 4:3).
+   Ubah di: tataletak.js (.tipHapus), game.js (#tipHapus), style.css (v92).
+2. Pakar Ilmu Komputer (Mukhroji, M.T.): "Saat opening aplikasi agak lambat".
+   Layar pembuka kini hanya menunggu gambar menu (sekitar 150 KB); gambar soal dan taman dimuat di belakang layar.
+   Uji koneksi lambat (200 KB/detik): layar pembuka tampil 4,0 detik (sebelumnya 14,6 detik).
+   Ubah di: game.js (gambarPembuka, muatBelakang, muatSemua).
+3. Cache service worker: misi-taman-v92.
+
+=== v91 ===
+U5 Kolam ikan trapesium -> Taman Tikungan: lahan di tikungan jalan yang menyempit ditanami bunga (angka & kunci tetap 50 m2).
+Latar U5 kini rumput, kepingan taman berisi bunga. Cache service worker: misi-taman-v91.
+
+=== v90 ===
+Tombol "Petunjuk" di pojok kanan atas (layar tanya nama) dihapus. Cara bermain tetap tampil lengkap (3 halaman)
+setelah tombol Mulai ditekan. Ubah di: petunjuk.js.
+Jalan raya di latar menu dan Taman Besar kini menyambung ke pemandangan di kiri-kanan panggung (style.css #taman::after). Cache service worker: misi-taman-v90.
+
+=== v89 (pemeriksaan 20 soal dengan kriteria Bu Tria) ===
+Angka, kunci jawaban, rumus, dan aturan R1-R3 tetap. Yang berubah:
+  M2  Lapangan bulu tangkis "kecil" 8x5 m  -> lantai ruang perpustakaan sekolah dipasang karpet (latar & kepingan karpet)
+  H1  Kebun trapesium                      -> atap gedung sekolah bagian depan dipasang genteng (latar & kepingan genteng)
+  H2  Kolam ikan belah ketupat             -> taman bunga di tengah persimpangan jalan (latar & kepingan bunga)
+Ubah di: fitur.js (TEKS_SOAL), data.js (tema), peraga.js (KONTEKS ketupat), assets/img latar_/petak_/taman_ M2, H1, H2.
+Cache service worker: misi-taman-v89.
+
+=== v88 (tetap bertema taman) ===
+1. Soal U4, S2, S5 dikaitkan dengan taman: parkir mobil untuk pengunjung taman, parkir motor di samping taman,
+   zebra cross di jalan menuju taman (angka & kunci tetap).
+2. Latar menu utama dan Taman Besar: ditambah jalan raya di bawah taman dengan zebra cross miring di depan
+   jalan masuk, parkir mobil bergaris miring (kiri), dan parkir motor bergaris miring (kanan).
+Ubah di: fitur.js (TEKS_SOAL) dan assets/img/stage_menu_langit.webp, stage_menu_kosong.webp.
+Cache service worker: misi-taman-v88.
+
+=== v87 (revisi Tria Marvida dari rekaman: istilah jelas & soal realistis) ===
+Angka, kunci jawaban, rumus, dan aturan R1-R3 tetap. Yang berubah:
+  U4  Kebun sayur jajargenjang   -> lahan parkir mobil di depan pasar (garis parkir miring)
+  S2  Kebun sayur jajargenjang   -> tempat parkir sepeda motor di depan toko (garis parkir miring)
+  S5  Kolam ikan jajargenjang    -> zebra cross di jalan yang miring
+  H3  "pos jaga" (membingungkan) -> taman di depan sekolah
+Latar, kepingan, dan bentuk setelah dijawab untuk U4, S2, S5 kini aspal dengan garis parkir / garis zebra.
+Frasa "diukur lurus dari alas" dihapus dari soal jajargenjang (tinggi sudah ditunjukkan garis putus-putus di gambar).
+Ubah di: fitur.js (TEKS_SOAL), data.js (tema), peraga.js (KONTEKS jajar), assets/img latar_/petak_/taman_ U4, S2, S5.
+Cache service worker: misi-taman-v87.
+
+=== v86 (latar menu disesuaikan dengan cerita soal) ===
+1. Rumah kecil beratap merah diganti gedung sekolah dengan bagian aula di tengah dan tiang bendera Merah Putih
+   (banyak soal berlatar sekolah: lapangan, parkir sepeda, dinding aula, kebun sekolah).
+2. Gapura ditambahkan di jalan masuk taman (soal M4 "jalan masuk dari gerbang ke taman").
+   Menu utama: gapura kecil di atas tombol Mulai. Taman Besar: gapura besar di ujung bawah jalan.
+Ubah di: assets/img/stage_menu_langit.webp dan stage_menu_kosong.webp.
+Cache service worker: misi-taman-v86.
+
+=== v85 (revisi pakar Tria Marvida: kalimat soal realistis) ===
+Angka, kunci jawaban, rumus, dan aturan rekomendasi R1-R3 TIDAK berubah. Yang berubah hanya cerita soal:
+  U3  Atap rumah 14x9 m      -> Sudut Taman: lahan segitiga yang ditanami rumput (latar & kepingan jadi rumput)
+  M4  Jalan setapak 10x3 m   -> jalan masuk dari gerbang ke taman
+  S4  Atap pondok 16x7 m     -> lahan jagung segitiga di ujung kebun (latar & kepingan jadi ladang jagung)
+  H2  Kolam hias depan rumah -> kolam ikan di taman kota
+  H4  Pos jaga 8x5 + 8x3 m   -> dinding depan aula sekolah yang dicat (segitiga atas jadi dinding kayu)
+  H5  Halaman sekolah L      -> kebun sekolah berbentuk L
+Suara kelinci di versi HTML otomatis mengikuti teks (dibacakan dari TEKS_SOAL), jadi tidak perlu rekam ulang.
+Ubah di: fitur.js (TEKS_SOAL), data.js (tema), peraga.js (KONTEKS latihan bebas),
+         assets/img/latar_, petak_, taman_ untuk U3, S4, H4.
+Cache service worker: misi-taman-v85.
+
+=== v84 ===
+1. Monitor besar: kartu papan angka boleh selebar 25% layar (sebelumnya maksimal 360 px),
+   jadi kartu memenuhi tinggi jendela soal dan tidak ada ruang kosong di kanan.
+   Ubah di: game.js (aturSkala, nilai P) dan tataletak.js (batas ukuran tombol).
+2. Cache service worker: misi-taman-v84.
+
+=== v83 (kerapian tata letak dari foto laptop) ===
+1. Garis sambungan antara panggung dan taman di samping hilang (bayangan gelap panggung dihapus).
+2. Kartu "Ketik Jawabanmu" sejajar dengan jendela soal: atas = bagian putih jendela, bawah = bar rumus.
+   Di layar pendek kartu boleh sedikit lebih tinggi supaya tombol tetap besar.
+   Ubah di: tataletak.js (aturPadLuar, angka 70 dan 200 = posisi jendela di panggung).
+3. Awan tidak lagi terpotong di tepi layar.
+4. Latar "Atap Rumah" (U3) dipudarkan: warna genteng dikurangi supaya segitiga merah lebih menonjol.
+5. Cache service worker: misi-taman-v83.
+
+=== v82 (bagian samping layar) ===
+1. Latar buram di samping panggung diganti pemandangan taman yang tajam: langit, awan bergerak pelan,
+   semak, dan bunga kecil. Garis rumput dan warna langit disamakan dengan tepi panggung.
+   Ubah di: tataletak.js (bagian "Pemandangan taman", daftar AWAN / SEMAK / BUNGA) dan style.css (#taman).
+2. Papan angka besar sekarang berada di dalam kartu bergaya jendela panggung dengan judul "Ketik Jawabanmu".
+   Ubah di: style.css (.kartuPad, .judulPad) dan tataletak.js (aturPadLuar, ukuran tombol).
+3. Cache service worker: misi-taman-v82.
+
+=== v81 (saran perbaikan dari foto laptop) ===
+1. Tekstur latar soal yang terlalu ramai dipudarkan supaya angka & bentuk lebih mudah dibaca:
+   M2 (garis lapangan biru), M5 (garis parkir), M1 (bunga), juga U1, S1, S3, H3.
+   Kontras teksturnya sekarang sekitar 9 (sama seperti latar lain). File asli tidak dipakai lagi.
+   Ubah di: assets/img/latar_<kode>.webp
+2. Kotak jawaban "Soal x dari 5" pindah ke tengah bawah panggung saat papan angka besar
+   tampil di samping (laptop/HP miring) atau di bawah (HP tegak). Di layar biasa tetap di kiri.
+   Ubah di: style.css (.geserJawab, translate 80px) dan tutorial.js (GESER_JAWAB = 80, harus sama).
+3. Cache service worker: misi-taman-v81.
+
+PERBAIKAN SOAL (agar tidak membingungkan siswa, mengikuti saran pakar: soal realistis)
+- 8 soal ditulis ulang dengan angka, bentuk, dan kunci jawaban yang sama: U3, U4, U5, S2, S5, H2, H4, H5.
+  Konteks yang tidak realistis diganti (zebra cross jajargenjang -> lahan rumput; tikungan jalan -> petak bunga;
+  alasan 'garis parkir miring' dihapus; persimpangan -> depan gerbang masjid); ukuran 'kali' diganti 'panjang ... dan lebar ...'.
+- Judul petak: U5 Taman Bunga Masjid, S5 Lahan Rumput Masjid, H2 Taman Gerbang Masjid. Gambar petak S5 diganti rumput.
+- Rekaman lama 8 soal itu dihapus karena tidak cocok lagi; sementara dibacakan suara perangkat. Cache: misi-taman-v106-2.
+
+LATIHAN BEBAS DIHAPUS
+- Tombol dan mode Latihan Bebas (soal acak) dihapus atas keputusan peneliti; aplikasi kini hanya berisi
+  20 soal tetap (tes awal 5 soal + latihan 5 soal sesuai level). Petunjuk halaman 3 dan ucapan Kelinci di menu disesuaikan.
+  Ubah di: peraga.js, game.js, tataletak.js, petunjuk.js.
+- Rekaman TTS baru 8 soal (U3, U4, U5, S2, S5, H2, H4, H5) sudah dipasang; data gerak mulut dihitung ulang. Cache: misi-taman-v106-3.
+
+PEMERIKSAAN MENYELURUH (10 Des 2026)
+- Gambar taman, petak, dan latar S5 (masih bergambar zebra cross) diganti rumput agar sesuai soal "lahan ... ditanami rumput".
+- Gambar taman, petak, dan latar S3 (pola warna-warni) diganti rumput agar sesuai soal "petak rumput hias".
+- Keterangan rumus trapesium kini "(a = sisi atas, b = sisi bawah)" agar sama dengan kata di soal.
+- Dicek: 20 kunci = rumus = gambar bantu = langkah hitung = angka di soal; semua file aset ada; 3 jalur level
+  (Mudah/Sedang/Sulit) dimainkan sampai sertifikat di iPad dan HP tanpa error; Rekap + CSV berfungsi. Cache: misi-taman-v106-4.
+
+
+- Musik tidak berbunyi saat index.html dibuka langsung dari folder (file://): browser membisukan audio yang
+  dialirkan ke Web Audio. Sekarang di file:// musik diputar biasa; di Netlify tetap lewat GainNode. Cache: misi-taman-v106-5.
